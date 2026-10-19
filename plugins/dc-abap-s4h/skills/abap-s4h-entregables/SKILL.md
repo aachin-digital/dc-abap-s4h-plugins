@@ -64,16 +64,23 @@ docs/[ID]/Code/
 ### CDS / RAP (aplicaciones Fiori y APIs)
 ```
 docs/[ID]/Code/
-  ├── zdc[mod]_[nombre].md                    → Tabla(s) persistente(s) y draft
-  ├── zr_dc[mod]_[nombre].ddls.asddls         → CDS root
-  ├── zr_dc[mod]_[nombre].bdef.asbdef         → Behavior definition
-  ├── zbp_r_dc[mod]_[nombre].abap             → Behavior pool
-  ├── zc_dc[mod]_[nombre].ddls.asddls         → Projection
-  ├── zc_dc[mod]_[nombre].bdef.asbdef         → Behavior projection
-  ├── zc_dc[mod]_[nombre].ddlx.asddlxs        → Metadata extension (UI)
-  ├── zui_dc[mod]_[nombre].srvd.srvdsrv       → Service definition
-  └── zui_dc[mod]_[nombre]_o4.md              → Service binding (tipo, versión OData, publicación)
+  ├── zdc[mod]_[obj]_h.md / _i.md            → Tablas persistentes (fuente DDL); las draft se generan por quick fix
+  ├── zs_dc[mod]_[obj]_h_x.md / _i_x.md       → Estructuras de control (solo unmanaged)
+  ├── ezdc[mod]_[obj].md                      → Objeto de bloqueo (solo unmanaged)
+  ├── zr_dc[mod]_[obj]_h.ddls.asddls          → CDS root
+  ├── zr_dc[mod]_[obj]_i.ddls.asddls          → CDS hija
+  ├── zr_dc[mod]_[obj]_h.bdef.asbdef          → Behavior definition
+  ├── zbp_r_dc[mod]_[obj]_h.abap              → Behavior pool (clase global + locals_imp)
+  ├── zcl_dc[mod]_[obj]_buffer.abap           → Clase buffer (solo unmanaged)
+  ├── za_dc[mod]_[obj]_[accion].ddls.asddls   → Entidad abstracta (si hay acción con parámetros)
+  ├── zc_dc[mod]_[obj]_h.ddls.asddls / _i     → Projections
+  ├── zc_dc[mod]_[obj]_h.bdef.asbdef          → Behavior projection
+  ├── zc_dc[mod]_[obj]_h.ddlx.asddlxs / _i    → Metadata extensions (UI)
+  ├── zui_dc[mod]_[obj].srvd.srvdsrv          → Service definition
+  ├── zui_dc[mod]_[obj]_o4.md                 → Service binding (tipo, versión OData, publicación)
+  └── zdc_[mod]_mensajes.md                   → Mensajes a crear en la clase ZDC_[MOD]
 ```
+Detalle y plantillas: skills `abap-s4h-rap-managed` y `abap-s4h-rap-unmanaged`.
 
 ## 2. Entrega del código
 

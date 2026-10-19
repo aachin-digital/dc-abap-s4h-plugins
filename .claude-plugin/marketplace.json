@@ -10,7 +10,7 @@
     {
       "name": "dc-abap-s4h",
       "source": "./plugins/dc-abap-s4h",
-      "description": "Estándares, nomenclatura y patrones de programación ABAP para SAP S/4HANA (reportes ALV, pantallas de selección, entregables y agente programador)."
+      "description": "Estándares, nomenclatura y patrones de programación ABAP para SAP S/4HANA (reportes ALV, pantallas de selección, apps RAP managed y unmanaged, entregables y agente programador)."
     }
   ]
 }

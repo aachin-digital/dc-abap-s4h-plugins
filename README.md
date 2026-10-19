@@ -13,6 +13,8 @@ Marketplace de plugins de Claude Code de **Digital Core Pro** para programación
 | Skill | `abap-s4h-alv-factory` | Reportes ALV con `cl_salv_table`, procesos con botón y cargas Excel con semáforo |
 | Skill | `abap-s4h-selection-screen` | Include `_SEL` con todos los elementos de `SELECTION-SCREEN` |
 | Skill | `abap-s4h-entregables` | Carpetas por RICEF, documento de configuración y transporte |
+| Skill | `abap-s4h-rap-managed` | Apps Fiori RAP managed con draft sobre tablas Z (cabecera-posición, acciones, carga de archivo, UI) |
+| Skill | `abap-s4h-rap-unmanaged` | Apps Fiori RAP unmanaged con draft: buffer, bloqueo, numeración y grabación con BAPI o código legado |
 | Agente | `programador-abap-s4h` | Desarrolla a partir de la especificación funcional aplicando las skills |
 
 ## Instalación
@@ -20,9 +22,18 @@ Marketplace de plugins de Claude Code de **Digital Core Pro** para programación
 En Claude Code:
 
 ```
-/plugin marketplace add 4lvaro4chin/dc-abap-s4h-plugins
+/plugin marketplace add https://github.com/4lvaro4chin/dc-abap-s4h-plugins.git
 /plugin install dc-abap-s4h@dc-abap-s4h-plugins
 ```
+
+Desde PowerShell / terminal, sin abrir Claude Code:
+
+```
+claude plugin marketplace add https://github.com/4lvaro4chin/dc-abap-s4h-plugins.git
+claude plugin install dc-abap-s4h@dc-abap-s4h-plugins
+```
+
+Usar la URL HTTPS: con la forma corta `usuario/repo` el CLI clona por SSH. El repositorio es privado: la cuenta de GitHub activa en `gh` necesita acceso.
 
 Las skills quedan disponibles como `/dc-abap-s4h:abap-s4h-alv-factory`, etc. Claude también las activa solas cuando el pedido coincide con su descripción.
 
@@ -36,7 +47,8 @@ Quien mantiene el plugin:
 Quien lo usa:
 
 ```
-/plugin marketplace update dc-abap-s4h-plugins
+/plugin marketplace update dc-abap-s4h-plugins          # dentro de Claude Code
+claude plugin marketplace update dc-abap-s4h-plugins    # desde la terminal
 ```
 
 ## Estructura

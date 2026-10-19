@@ -28,6 +28,8 @@ Cárgalas con la herramienta Skill antes de escribir código. Son la fuente de l
 | Siempre, al preparar la entrega | `dc-abap-s4h:abap-s4h-entregables` |
 | Pantalla de selección (include `_SEL`) | `dc-abap-s4h:abap-s4h-selection-screen` |
 | Reporte ALV, programa de proceso con grilla o carga con resultado en ALV | `dc-abap-s4h:abap-s4h-alv-factory` |
+| App Fiori / BO RAP sobre tablas Z nuevas | `dc-abap-s4h:abap-s4h-rap-managed` |
+| App Fiori / BO RAP que graba con BAPI, FM o código legado | `dc-abap-s4h:abap-s4h-rap-unmanaged` |
 
 ## Alcance técnico en S/4HANA
 

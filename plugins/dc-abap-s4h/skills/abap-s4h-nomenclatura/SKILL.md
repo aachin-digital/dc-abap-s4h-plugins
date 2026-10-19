@@ -59,6 +59,7 @@ El orden de los `INCLUDE` en el programa principal lo define la skill `abap-s4h-
 | Tabla draft (RAP) | `ZDC[MOD]_[DESC]_D` | `ZDCMM_CUSTFLD_D` | **16** |
 | Estructura | `ZS_DC[MOD]_[DESC]` | `ZS_DCMM_STOCK_DATA` | 30 |
 | Tipo tabla | `ZTT_DC[MOD]_[DESC]` | `ZTT_DCMM_STOCK_DATA` | 30 |
+| Estructura de control (RAP unmanaged) | `ZS_DC[MOD]_[DESC]_X` (mismo `[DESC]` que la tabla) | `ZS_DCMM_SOLPED_H_X` | 30 |
 | Elemento de datos | `ZDE_DC[MOD]_[DESC]` | `ZDE_DCMM_CUSTOM_STATUS` | 30 |
 | Dominio | `ZDO_DC[MOD]_[DESC]` | `ZDO_DCMM_STATUS_TYPE` | 30 |
 | Ayuda de búsqueda | `ZSH_DC[MOD]_[DESC]` | `ZSH_DCMM_STATUS` | 30 |
@@ -76,18 +77,23 @@ Sigue el modelo de datos virtual (VDM) de SAP con el prefijo Digital Core.
 | Objeto | Patrón | Ejemplo | Long. máx. |
 |---|---|---|---|
 | CDS interface / básica | `ZI_DC[MOD]_[DESC]` | `ZI_DCMM_STOCK` | 30 |
-| CDS root transaccional (RAP) | `ZR_DC[MOD]_[DESC]` | `ZR_DCMM_SOLICITUD` | 30 |
+| CDS del BO (root y entidades hijas) | `ZR_DC[MOD]_[DESC]` — las hijas del BO también usan `ZR_` | `ZR_DCMM_SOLPED_H`, `ZR_DCMM_SOLPED_I` | 30 |
 | CDS projection / consumo | `ZC_DC[MOD]_[DESC]` | `ZC_DCMM_SOLICITUD` | 30 |
 | CDS de parámetros / privada | `ZP_DC[MOD]_[DESC]` | `ZP_DCMM_STOCK_AGG` | 30 |
-| CDS abstracta (parámetros de acción) | `ZA_DC[MOD]_[DESC]` | `ZA_DCMM_APROBAR_PRM` | 30 |
+| CDS abstracta (parámetros de acción) | `ZA_DC[MOD]_[OBJ]_[ACCION]` | `ZA_DCMM_SOLPED_POPUP` | 30 |
+| CDS value help propia | `ZI_DC[MOD]_[CAMPO]_VH` | `ZI_DCMM_COUNTRY_VH` | 30 |
 | CDS de extensión | `ZE_DC[MOD]_[DESC]` | `ZE_DCMM_STOCK` | 30 |
 | Metadata extension | mismo nombre que la CDS que anota | `ZC_DCMM_SOLICITUD` | 30 |
 | Behavior definition | mismo nombre que la CDS root / projection | `ZR_DCMM_SOLICITUD` | 30 |
-| Behavior pool (clase) | `ZBP_[NOMBRE_CDS_ROOT]` | `ZBP_R_DCMM_SOLICITUD` | 30 |
-| Service definition | `ZUI_DC[MOD]_[DESC]` (UI) / `ZAPI_DC[MOD]_[DESC]` (API) | `ZUI_DCMM_SOLICITUD` | 30 |
-| Service binding | service definition + `_O4` / `_O2` | `ZUI_DCMM_SOLICITUD_O4` | 30 |
+| Behavior pool (clase) | `ZBP_[NOMBRE_CDS_ROOT]` sin la `Z` inicial de la CDS | `ZBP_R_DCMM_SOLPED_H` | 30 |
+| Clase buffer (RAP unmanaged) | `ZCL_DC[MOD]_[OBJ]_BUFFER` | `ZCL_DCMM_SOLPED_BUFFER` | 30 |
+| Clase de elementos virtuales | `ZCL_DC[MOD]_[OBJ]_VE` | `ZCL_DCMM_SOLPED_VE` | 30 |
+| Service definition | `ZUI_DC[MOD]_[DESC]` (UI) / `ZAPI_DC[MOD]_[DESC]` (API, con su propia definición) | `ZUI_DCMM_SOLPED` | 30 |
+| Service binding | service definition + `_O4` / `_O2` | `ZUI_DCMM_SOLPED_O4` | 30 |
 | Proyecto SEGW (OData V2 clásico) | `ZDC[MOD]_[DESC]_SRV` | `ZDCMM_STOCK_SRV` | 30 |
 
+> En un BO de cabecera-posición, `[DESC]` = `[OBJ]_H` / `[OBJ]_I`, con `[OBJ]` de 6 caracteres o menos para que la tabla draft (`ZDC[MOD]_[OBJ]_H_D`) quepa en 16. Catálogo completo en `abap-s4h-rap-managed` → `references/objetos-y-nombres.md`.
+>
 > Si el nombre con prefijo no cabe, abreviar `[DESC]`, nunca el prefijo ni el módulo. Las CDS views clásicas (`DEFINE VIEW` con `@AbapCatalog.sqlViewName`) llevan además un SQL view de **16** caracteres: `ZV_DC[MOD]_[DESC]`. En S/4HANA 2020+ crear siempre `DEFINE VIEW ENTITY`, que no lo necesita.
 
 ## 6. Ampliaciones
@@ -127,6 +133,8 @@ Ejemplos: `lv_matnr`, `ls_vbak`, `lt_items`, `lo_alv`, `lx_error`, `mt_output`, 
 | Clase local | `lcl_` | `lcl_reporte` |
 | Interfaz local | `lif_` | `lif_strategy` |
 | Clase de test | `ltc_` | `ltc_reporte` |
+| Handler RAP (behavior pool) | `lhc_[alias]` | `lhc_header`, `lhc_item` |
+| Saver RAP | `lsc_[cds_root]` | `lsc_zr_dcmm_solped_h` |
 
 > **Excepción heredada:** el patrón `abap-s4h-alv-factory` usa `pi_` / `pe_` para los parámetros de sus métodos (`pi_werks`, `pe_variant`) porque viene del programa modelo productivo. Dentro de un programa ALV, mantener `pi_`/`pe_` en todos los métodos de `lcl_reporte`; no mezclar con `iv_`/`ev_`.
 
