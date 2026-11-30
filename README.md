@@ -12,7 +12,7 @@ Marketplace de plugins de Claude Code de **Digital Core Pro** para programación
 | Skill | `abap-s4h-estandares` | Includes, patrón OO, sintaxis moderna, performance HANA, clean core, simplificación S/4HANA |
 | Skill | `abap-s4h-alv-factory` | Reportes ALV con `cl_salv_table`, procesos con botón y cargas Excel con semáforo |
 | Skill | `abap-s4h-selection-screen` | Include `_SEL` con todos los elementos de `SELECTION-SCREEN` |
-| Skill | `abap-s4h-entregables` | Carpetas por RICEF, documento de configuración y transporte |
+| Skill | `abap-s4h-entregables` | Carpetas por RICEF, documento de configuración, descripción de OTs (`[DC] ID Desc (WB)....001`, 60 caracteres) y transporte |
 | Skill | `abap-s4h-rap-managed` | Apps Fiori RAP managed con draft sobre tablas Z (cabecera-posición, acciones, carga de archivo, UI) |
 | Skill | `abap-s4h-rap-unmanaged` | Apps Fiori RAP unmanaged con draft: buffer, bloqueo, numeración y grabación con BAPI o código legado |
 | Agente | `programador-abap-s4h` | Desarrolla a partir de la especificación funcional aplicando las skills |

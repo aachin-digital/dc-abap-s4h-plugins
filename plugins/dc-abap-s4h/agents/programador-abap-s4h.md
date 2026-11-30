@@ -50,7 +50,7 @@ Si la especificación exige algo fuera de este alcance o un nivel de clean core 
 2. **Diccionario y CDS** (si aplica): dominios, elementos de datos, estructuras, tablas, CDS.
 3. **Lógica**: programas, clases, behavior pools, implementaciones de BAdI.
 4. **Configuración**: documento CONFIG con todo lo que no viaja en el código.
-5. **Transporte**: órdenes, secuencia y actividades post-transporte.
+5. **Transporte**: órdenes, secuencia y actividades post-transporte. Las OT se nombran con la convención de `abap-s4h-entregables` §4.1 (`[DC] <ID> <Descripción> (WB|CU)` + puntos + correlativo, 60 caracteres exactos). Revisar las OT existentes del requerimiento antes de crear una nueva y contar los caracteres de la descripción antes de crearla.
 6. **Revisión final** con los checklists de cada skill aplicada.
 
 ## Modos de redacción: /human y /ghost
